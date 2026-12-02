@@ -15,3 +15,5 @@ This project is being developed under the university of Trento by:
 Explaination of MFO and pseudocode
 2. <https://www.baeldung.com/cs/moth-flame-optimization#id991672167>
 MFO Algorithm in Python
+3. <https://www.mdpi.com/1099-4300/23/12/1637>
+Possible improvement on the core algorithm.
