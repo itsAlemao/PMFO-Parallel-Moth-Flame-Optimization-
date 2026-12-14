@@ -20,7 +20,7 @@ int main(int argc, char *argv[]) {
   parse_args(argc, argv, &p);
   print_params(&p, "serial", 1, 1);
 
-  int n = p.n, d = p.d, T = p.T;
+  int n = p.n_moths, d = p.dimension, T = p.iterations;
   double lb = p.fn->lb, ub = p.fn->ub;
   mfo_timers_t time = {0};
   double start = get_time();
@@ -63,12 +63,14 @@ int main(int argc, char *argv[]) {
     if (l > 1) {
       for (int i = 0; i < n; i++) {
         cand[count].fitness = flame_fit[i];
+        cand[count].id = i;
         cand[count].position = &flames[i * d];
         count++;
       }
     }
     for (int i = 0; i < n; i++) {
       cand[count].fitness = moth_fit[i];
+      cand[count].id = n + i;
       cand[count].position = &moths[i * d];
       count++;
     }
